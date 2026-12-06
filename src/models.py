@@ -1,6 +1,6 @@
 from src.database import Base
 from sqlalchemy.orm import Mapped, mapped_column, relationship
-from sqlalchemy import ForeignKey
+from sqlalchemy import ForeignKey, Float
 from datetime import date
 class User(Base):
     __tablename__ = "user"
@@ -11,4 +11,7 @@ class User(Base):
     email: Mapped[str]
     phone_number: Mapped[str]
     password_hash: Mapped[str]
-    
+    latitude: Mapped[Float]
+    longitude: Mapped[Float]
+    account_bday: Mapped[date]
+    user_bday: Mapped[date]
