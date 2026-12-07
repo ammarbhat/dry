@@ -3,10 +3,13 @@ from sqlalchemy.orm import DeclarativeBase, sessionmaker
 
 engine = create_engine("sqlite:///data.db", echo=True)
 
+
 class Base(DeclarativeBase):
     pass
 
+
 Session = sessionmaker(autocommit=False, bind=engine, autoflush=False)
+
 
 def get_db():
     db = Session()
