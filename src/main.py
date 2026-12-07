@@ -20,12 +20,12 @@ def create_account(db=Depends(get_db)):
             name="ammar",
             username="ammar",
             email="hggjg",
-            phone_number="666",
+            phone_number=9098709,
             password_hash="hiuhyouygjg",
             latitude=float(70.00),
             longitude=float(90.01),
             account_bday=date.today(),
-            user_bday=date.today(),
+            user_bday=date(2004, 10, 2),
         )
     )
     db.commit()

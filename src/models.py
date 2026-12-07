@@ -11,7 +11,7 @@ class User(Base):
     name: Mapped[str]
     username: Mapped[str]
     email: Mapped[str]
-    phone_number: Mapped[str]
+    phone_number: Mapped[int]
     password_hash: Mapped[str]
     latitude: Mapped[float]
     longitude: Mapped[float]
