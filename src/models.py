@@ -7,11 +7,11 @@ class User(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] 
-    usename: Mapped[str]
+    username: Mapped[str]
     email: Mapped[str]
     phone_number: Mapped[str]
     password_hash: Mapped[str]
-    latitude: Mapped[Float]
-    longitude: Mapped[Float]
+    latitude: Mapped[float]
+    longitude: Mapped[float]
     account_bday: Mapped[date]
     user_bday: Mapped[date]

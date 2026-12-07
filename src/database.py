@@ -11,6 +11,6 @@ Session = sessionmaker(autocommit=False, bind=engine, autoflush=False)
 def get_db():
     db = Session()
     try:
-        yield db()
+        yield db
     finally:
         db.close()
