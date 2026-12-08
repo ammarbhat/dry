@@ -2,10 +2,13 @@ from fastapi import FastAPI, Depends
 from src.database import Base, engine, get_db
 from src.models import User
 from datetime import date
+from src.routers import auth
 
 Base.metadata.create_all(engine)
 
 app = FastAPI()
+
+app.include_router(auth.router)
 
 
 @app.get("/")

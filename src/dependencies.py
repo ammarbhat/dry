@@ -8,7 +8,7 @@ from src.schemas import TokenData
 from src.database import get_db
 from datetime import timedelta, timezone, datetime, date
 from typing import Annotated
-from src.config import settings
+from config import settings
 
 password_hash = PasswordHash.recommended()
 DUMMY_HASH = password_hash.hash("dummypassword")
