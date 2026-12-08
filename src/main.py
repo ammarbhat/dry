@@ -3,8 +3,10 @@ from src.database import Base, engine, get_db
 from src.models import User
 from datetime import date
 from src.routers import auth
+from typing import Annotated
 
 Base.metadata.create_all(engine)
+from src.dependencies import get_current_user
 
 app = FastAPI()
 
@@ -12,7 +14,9 @@ app.include_router(auth.router)
 
 
 @app.get("/")
-def root():
+def root(
+    current: Annotated[User, Depends(get_current_user)],
+):
     return {"message": "welcome to root"}
 
 
@@ -24,7 +28,7 @@ def create_account(db=Depends(get_db)):
             username="ammar",
             email="hggjg",
             phone_number=9098709,
-            password_hash="hiuhyouygjg",
+            hash_password="hiuhyouygjg",
             latitude=float(70.00),
             longitude=float(90.01),
             account_bday=date.today(),

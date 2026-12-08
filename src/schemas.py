@@ -11,4 +11,13 @@ class User(BaseModel):
     longitude: float
     account_bday: date
     user_bday: date
-    password_hash: str
+    hash_password: str
+
+
+class Token(BaseModel):
+    access_token: str
+    token_type: str
+
+
+class TokenData(BaseModel):
+    id: int | None = None

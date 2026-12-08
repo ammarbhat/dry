@@ -12,7 +12,7 @@ class User(Base):
     username: Mapped[str]
     email: Mapped[str]
     phone_number: Mapped[int]
-    password_hash: Mapped[str]
+    hash_password: Mapped[str]
     latitude: Mapped[float]
     longitude: Mapped[float]
     account_bday: Mapped[date]
