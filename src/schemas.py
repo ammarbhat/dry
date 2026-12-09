@@ -11,7 +11,10 @@ class User(BaseModel):
     longitude: float
     account_bday: date
     user_bday: date
-    hash_password: str
+
+
+class Classified(BaseModel):
+    password: str
 
 
 class Token(BaseModel):
