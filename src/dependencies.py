@@ -4,7 +4,6 @@ import jwt
 from jwt.exceptions import InvalidTokenError
 from pwdlib import PasswordHash
 from src.models import User
-from src.schemas import TokenData
 from src.database import get_db
 from datetime import timedelta, timezone, datetime, date
 from typing import Annotated
@@ -70,3 +69,12 @@ def get_current_user(token: Annotated[str, Depends(oauth2_scheme)], db=Depends(g
     if user is None:
         raise credentials_exception
     return user
+
+
+def create_refresh_token(data: dict, expires_delta: timedelta = None):
+    to_encode = data.copy()
+    expire = datetime.now(timezone.utc) + (expires_delta or timedelta(days=7))
+    to_encode.update({"exp": expire})
+    return jwt.encode(
+        to_encode, settings.REFRESH_SECRET_KEY, algorithm=settings.ALGORITHM
+    )

@@ -1,7 +1,7 @@
 from src.database import Base
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy import ForeignKey, Float
-from datetime import date
+from datetime import date, datetime, timedelta
 from typing import Optional
 
 
@@ -19,3 +19,13 @@ class User(Base):
     account_bday: Mapped[Optional[date]]
     user_bday: Mapped[date]
     private_act: Mapped[bool]
+
+
+class RefreshToken(Base):
+    __tablename__ = "refresh_tokens"
+    id = Mapped[int]
+    token = Mapped[str] = mapped_column(unique=True)
+    user_id = Mapped[int]
+    expires_at = Mapped[datetime] = mapped_column(
+        default=lambda: datetime.utcnow() + timedelta(days=7)
+    )
