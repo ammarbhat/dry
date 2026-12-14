@@ -11,7 +11,6 @@ class UserBase(BaseModel):
     latitude: float
     longitude: float
     user_bday: date
-    account_type: Literal["customer", "restaurant", "indv_chef", "vector"] = "customer"
 
 
 class Classified(BaseModel):

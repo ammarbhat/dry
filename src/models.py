@@ -18,4 +18,4 @@ class User(Base):
     longitude: Mapped[Optional[float]]
     account_bday: Mapped[Optional[date]]
     user_bday: Mapped[date]
-    account_type: Mapped[str]
+    private_act: Mapped[bool]

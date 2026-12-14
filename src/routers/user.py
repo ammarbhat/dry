@@ -32,7 +32,6 @@ def create_account(user: UserBase, pwd: Classified, db=Depends(get_db)):
         longitude=user.longitude,
         account_bday=date.today(),
         user_bday=user.user_bday,
-        account_type=user.account_type,
         hash_password=get_password_hash(pwd.password),
     )
     try:
