@@ -1,7 +1,7 @@
 from src.database import Base
 from sqlalchemy.orm import Mapped, mapped_column, relationship
-from sqlalchemy import ForeignKey, Float
-from datetime import date, datetime, timedelta
+from sqlalchemy import ForeignKey, Float, UniqueConstraint, DateTime
+from datetime import date, datetime, timedelta, timezone
 from typing import Optional
 
 
@@ -23,9 +23,11 @@ class User(Base):
 
 class RefreshToken(Base):
     __tablename__ = "refresh_tokens"
-    id = Mapped[int]
-    token = Mapped[str] = mapped_column(unique=True)
-    user_id = Mapped[int]
-    expires_at = Mapped[datetime] = mapped_column(
-        default=lambda: datetime.utcnow() + timedelta(days=7)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    token: Mapped[str] = mapped_column(unique=True)
+    user_id: Mapped[int]
+    expires_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        default=lambda: datetime.now(timezone.utc) + timedelta(days=7),
     )

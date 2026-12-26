@@ -10,7 +10,7 @@ from src.dependencies import (
     create_access_token,
     create_refresh_token,
 )
-from config import settings
+from src.config import settings
 import jwt
 from jwt.exceptions import PyJWTError
 from sqlalchemy import select

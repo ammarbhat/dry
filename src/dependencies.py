@@ -7,7 +7,7 @@ from src.models import User
 from src.database import get_db
 from datetime import timedelta, timezone, datetime, date
 from typing import Annotated
-from config import settings
+from src.config import settings
 
 password_hash = PasswordHash.recommended()
 DUMMY_HASH = password_hash.hash("dummypassword")
