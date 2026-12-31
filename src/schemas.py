@@ -25,3 +25,15 @@ class Token(BaseModel):
 
 class RefreshRequest(BaseModel):
     refresh_token: str
+
+
+class UserResponse(BaseModel):
+    name: str
+    username: str
+    email: EmailStr
+    phone_number: int
+    account_bday: date
+    user_bday: date
+    private_act: bool
+    latitude: float
+    longitude: float

@@ -1,17 +1,17 @@
 from fastapi import Depends, APIRouter, HTTPException
 from typing import Annotated
 from src.models import User
-from src.schemas import UserBase, Classified
+from src.schemas import UserBase, Classified, UserResponse
 from datetime import date
 from src.database import get_db
 from sqlalchemy import select, or_
 from sqlalchemy.exc import IntegrityError
-from src.dependencies import get_password_hash
+from src.dependencies import get_password_hash, get_current_user
 
-router = APIRouter()
+router = APIRouter(prefix="/users")
 
 
-@router.post("/users")
+@router.post("")
 def create_account(user: UserBase, pwd: Classified, db=Depends(get_db)):
     check = db.scalars(
         select(User).where(
@@ -33,6 +33,7 @@ def create_account(user: UserBase, pwd: Classified, db=Depends(get_db)):
         account_bday=date.today(),
         user_bday=user.user_bday,
         hash_password=get_password_hash(pwd.password),
+        private_act=False,
     )
     try:
         db.add(new_user)
@@ -41,3 +42,19 @@ def create_account(user: UserBase, pwd: Classified, db=Depends(get_db)):
         db.rollback()
         raise HTTPException(status_code=500, detail="database integrity issue")
     return {"message": "user added!"}
+
+
+@router.get("/me")
+def get_me(current: Annotated[User, Depends(get_current_user)]):
+    response = UserResponse(
+        name=current.name,
+        username=current.username,
+        email=current.email,
+        phone_number=current.phone_number,
+        latitude=current.latitude,
+        longitude=current.latitude,
+        account_bday=current.account_bday,
+        user_bday=current.user_bday,
+        private_act=current.private_act,
+    )
+    return response
