@@ -44,17 +44,7 @@ def create_account(user: UserBase, pwd: Classified, db=Depends(get_db)):
     return {"message": "user added!"}
 
 
-@router.get("/me")
+@router.get("/me", response_model=UserResponse)
 def get_me(current: Annotated[User, Depends(get_current_user)]):
-    response = UserResponse(
-        name=current.name,
-        username=current.username,
-        email=current.email,
-        phone_number=current.phone_number,
-        latitude=current.latitude,
-        longitude=current.latitude,
-        account_bday=current.account_bday,
-        user_bday=current.user_bday,
-        private_act=current.private_act,
-    )
-    return response
+
+    return current
