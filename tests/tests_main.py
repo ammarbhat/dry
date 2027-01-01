@@ -38,8 +38,12 @@ def seed_test_user(setup_and_teardown_db):
         username="testusr",
         email="test@test.com",
         hash_password=password_hash.hash("string"),
-        create_date=date.today(),
-        fav_genres=["pop", "rock"],
+        account_bday=date.today(),
+        phone_number=00,
+        latitude=0,
+        longitude=0,
+        user_bday="12-12-2012",
+        private_act=True,
     )
     db.add(user)
     db.commit()
@@ -67,3 +71,9 @@ def override_get_current_user(db=Depends(get_db)):
 
 app.dependency_overrides[get_db] = override_get_db
 app.dependency_overrides[get_current_user] = override_get_current_user
+
+
+def test_root():
+    response = client.get("/")
+    assert response.status_code == 200
+    response.json() == {"message": "welcome to root"}
