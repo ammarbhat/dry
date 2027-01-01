@@ -2,7 +2,7 @@ from fastapi.testclient import TestClient
 import pytest
 from src.main import app
 from src.dependencies import get_current_user
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, select
 from sqlalchemy.orm import sessionmaker
 from src.database import Base, get_db
 from src.models import User
@@ -72,3 +72,9 @@ app.dependency_overrides[get_current_user] = override_get_current_user
 def test_root():
     response = client.get("/")
     assert response.status_code == 200
+
+
+def test_get_me():
+    response = client.get("/users/me")
+    assert response.status_code == 200
+    assert response.json()["username"] == "testusr"
