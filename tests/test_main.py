@@ -14,11 +14,7 @@ from fastapi import Depends
 password_hash = PasswordHash.recommended()
 
 client = TestClient(app)
-engine = create_engine(
-    "sqlite:///:memory:",
-    connect_args={"check_same_thread": False},
-    poolclass=StaticPool,
-)
+engine = create_engine("postgresql://postgres:aa@localhost:5432/postgres")
 Base.metadata.create_all(bind=engine)
 TestingSession = sessionmaker(bind=engine)
 
@@ -76,4 +72,3 @@ app.dependency_overrides[get_current_user] = override_get_current_user
 def test_root():
     response = client.get("/")
     assert response.status_code == 200
-    response.json() == {"message": "welcome to root"}
