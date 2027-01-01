@@ -78,3 +78,106 @@ def test_get_me():
     response = client.get("/users/me")
     assert response.status_code == 200
     assert response.json()["username"] == "testusr"
+
+
+def test_add_user(test_db):
+    response = client.post(
+        "/users/",
+        json={
+            "user": {
+                "name": "string",
+                "username": "string",
+                "email": "user@example.com",
+                "phone_number": 0,
+                "latitude": 0,
+                "longitude": 0,
+                "user_bday": "2027-01-01",
+            },
+            "pwd": {"password": "string"},
+        },
+    )
+    assert response.status_code == 200
+
+
+def test_add_user_duplicate_username(test_db):
+    user = User(
+        name="string",
+        username="string",
+        email="test@test.com",
+        hash_password=password_hash.hash("string"),
+        account_bday=date.today(),
+        phone_number=00,
+        latitude=0,
+        longitude=0,
+        user_bday="12-12-2012",
+        private_act=True,
+    )
+    test_db.add(user)
+    test_db.commit()
+    response = client.post(
+        "/users/",
+        json={
+            "user": {
+                "name": "string",
+                "username": "string",
+                "email": "user@example.com",
+                "phone_number": 0,
+                "latitude": 0,
+                "longitude": 0,
+                "user_bday": "2027-01-01",
+            },
+            "pwd": {"password": "string"},
+        },
+    )
+    assert response.status_code == 409
+    assert response.json() == {"detail": "username taken"}
+
+
+def test_add_user_duplicate_email(test_db):
+    user = User(
+        name="string",
+        username="stringss",
+        email="test@test.com",
+        hash_password=password_hash.hash("string"),
+        account_bday=date.today(),
+        phone_number=00,
+        latitude=0,
+        longitude=0,
+        user_bday="12-12-2012",
+        private_act=True,
+    )
+    test_db.add(user)
+    test_db.commit()
+    response = client.post(
+        "/users/",
+        json={
+            "user": {
+                "name": "string",
+                "username": "string",
+                "email": "test@test.com",
+                "phone_number": 0,
+                "latitude": 0,
+                "longitude": 0,
+                "user_bday": "2027-01-01",
+            },
+            "pwd": {"password": "string"},
+        },
+    )
+    assert response.status_code == 409
+    assert response.json() == {"detail": "email already in use"}
+
+
+def test_add_user_unproccessable(test_db):
+    response = client.post(
+        "/users/",
+        json={
+            "user": {
+                "name": "string",
+                "username": "string",
+                "email": "user@example.com",
+                "phone_number": 0,
+            },
+            "pwd": {"password": "string"},
+        },
+    )
+    assert response.status_code == 422
